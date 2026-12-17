@@ -10,14 +10,14 @@ Params& @params;
 
 // END LINKING
 
-json<std::function<void()> >("exception", [=]()
+json<std::function<void()> >("exception", [&]()
 {
   json("type", exception_name);
   json("what", exception_what);
 
   if (params["controller-data"].exists())
   {
-    json<std::function<void()> >("controller", [=]()
+    json<std::function<void()> >("controller", [&]()
     {
       json("type",   params["controller-data"]["name"].defaults_to<string>(""));
       json("method", params["controller-data"]["action"].defaults_to<string>(""));
