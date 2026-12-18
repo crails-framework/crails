@@ -16,7 +16,7 @@ MailPlugin::MailPlugin()
 int MailPlugin::Installer::run()
 {
   FileRenderer    renderer;
-  CppFileEditor   main_cpp("app/main.cpp");
+  CppFileEditor   main_cpp("exe/server/main.cpp");
 
   main_cpp.load_file();
   main_cpp.set_prefix_pattern("");
@@ -38,7 +38,7 @@ int MailPlugin::Disabler::run()
   configuration.save();
   if (filesystem::remove("config/mailers.cpp"))
     cout << "[FILE] Removed file config/mailers.cpp" << endl;
-  cout << "(i) Don't forget to remove the SingletonInstantiator<MailServers> in app/main.cpp" << endl;
+  cout << "(i) Don't forget to remove the SingletonInstantiator<MailServers> in exe/server/main.cpp" << endl;
   return 0;
 }
 
